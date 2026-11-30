@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تأكيد التسجيل | النادي الرياضي لكلية الرياضيات وعلوم المادة</title>
+    <!-- استدعاء Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استدعاء خطوط جوجل العربية (Cairo & Tajawal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- مكتبة الأيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- مكتبة Confetti للاحتفال عند التسجيل -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        club: {
+                            blue: '#0038A8',
+                            dark: '#040814',
+                            card: '#0A132C',
+                            gold: '#FFD000',
+                            amber: '#FF9900',
+                            cyan: '#00F0FF',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 5s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 2.5s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-14px) rotate(2deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #040814;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* تأثير النصوص الذهبية المعدنية ثلاثية الأبعاد */
+        .gold-3d-text {
+            background: linear-gradient(180deg, #FFF59D 0%, #FFD000 45%, #FF8C00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 12px rgba(255, 165, 0, 0.45));
+        }
+
+        .blue-3d-text {
+            background: linear-gradient(180deg, #7DF9FF 0%, #0088FF 55%, #002699 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 12px rgba(0, 240, 255, 0.45));
+        }
+
+        /* كشافات إضاءة الملعب العلوية */
+        .stadium-spotlight-left {
+            background: conic-gradient(from 135deg at 0% 0%, rgba(255, 255, 255, 0.22) 0deg, rgba(0, 240, 255, 0.08) 25deg, transparent 55deg);
+        }
+        .stadium-spotlight-right {
+            background: conic-gradient(from 225deg at 100% 0%, rgba(255, 255, 255, 0.22) 0deg, rgba(255, 208, 0, 0.08) 25deg, transparent 55deg);
+        }
+
+        /* شبكة الملعب الرقمية */
+        .stadium-grid {
+            background-size: 45px 45px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+        }
+
+        /* تأثير الزجاج الداكن الفاخر */
+        .glass-panel {
+            background: rgba(10, 19, 44, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 208, 0, 0.18);
+        }
+
+        .glass-input {
+            background: rgba(4, 8, 20, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-input:focus {
+            border-color: #FFD000;
+            box-shadow: 0 0 0 3px rgba(255, 208, 0, 0.25), 0 0 20px rgba(0, 240, 255, 0.2);
+            outline: none;
+            transform: translateY(-2px);
+        }
+
+        /* إطار التنبيه المائل */
+        .poster-banner-skew {
+            transform: skewX(-8deg);
+        }
+        .poster-banner-unskew {
+            transform: skewX(8deg);
+        }
+
+        /* تأثير الظهور التدريجي عند التمرير */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* أنيميشن الكرة الدوارة عند التسجيل */
+        @keyframes spinBall {
+            0% { transform: scale(0.3) rotate(0deg); opacity: 0; }
+            25% { transform: scale(1.15) rotate(180deg); opacity: 1; }
+            75% { transform: scale(1) rotate(540deg); opacity: 1; }
+            100% { transform: scale(2.2) rotate(720deg); opacity: 0; }
+        }
+        .animate-spin-ball {
+            animation: spinBall 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* أنيميشن انبثاق النافذة */
+        @keyframes popModal {
+            0% { transform: scale(0.75) translateY(20px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .animate-pop-modal {
+            animation: popModal 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-club-gold selection:text-club-dark">
+
+    <!-- خلفية شرارات النار الذهبية والنيون (Canvas) -->
+    <canvas id="particles-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-75"></canvas>
+
+    <!-- أضواء كشافات الملعب في الزوايا العلوية -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute top-0 left-0 w-[60vw] h-[70vh] stadium-spotlight-left"></div>
+        <div class="absolute top-0 right-0 w-[60vw] h-[70vh] stadium-spotlight-right"></div>
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-club-blue/30 rounded-full blur-[150px]"></div>
+    </div>
+
+    <!-- الشريط العلوي بهوية النادي الرياضي -->
+    <nav class="sticky top-0 z-50 glass-panel border-b border-club-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- شعار النادي الرياضي المرسوم بدقة (SVG) -->
+                <div class="flex items-center gap-3.5">
+                    <div class="relative w-12 h-12 rounded-full bg-black border-2 border-white flex items-center justify-center shadow-[0_0_15px_rgba(255,208,0,0.4)] shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-9 h-9">
+                            <path d="M45 85 C20 75, 18 40, 35 22 C28 42, 32 62, 50 72 Z" fill="#FFFFFF"/>
+                            <path d="M42 88 C75 78, 82 42, 65 20 C72 42, 64 64, 42 88 Z" fill="#FFD000"/>
+                            <circle cx="50" cy="36" r="14" fill="#FFFFFF"/>
+                            <polygon points="50,27 57,32 54,40 46,40 43,32" fill="#040814"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-base sm:text-xl font-black tracking-wide text-club-gold block leading-tight">
+                            النادي الرياضي
+                        </span>
+                        <span class="text-[11px] sm:text-xs text-white font-bold tracking-wide">
+                            لكلية الرياضيات وعلوم المادة
+                        </span>
+                    </div>
+                </div>
+
+                <!-- روابط التنقل -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-bold text-slate-200">
+                    <a href="#hero" class="hover:text-club-gold transition-colors">الرئيسية</a>
+                    <a href="#benefits" class="hover:text-club-gold transition-colors">ماذا يفيدك النادي؟</a>
+                    <a href="#register" class="hover:text-club-gold transition-colors">استمارة التأكيد</a>
+                </div>
+
+                <!-- زر سريع للتسجيل -->
+                <a href="#register" class="bg-gradient-to-r from-club-gold to-club-amber hover:brightness-110 text-club-dark font-black px-5 py-2.5 rounded-xl text-xs sm:text-sm transition-all duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(255,208,0,0.35)] flex items-center gap-2">
+                    <span>أكّد انضمامك الآن</span>
+                    <i data-lucide="chevrons-left" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <header id="hero" class="relative z-10 pt-10 pb-20 lg:pt-16 lg:pb-24 overflow-hidden">
+        <div class="absolute inset-0 stadium-grid pointer-events-none"></div>
+
+        <!-- عناصر رياضية عائمة في الخلفية -->
+        <div class="hidden lg:block absolute top-16 left-10 opacity-35 animate-float pointer-events-none">
+            <i data-lucide="trophy" class="w-24 h-24 text-club-cyan drop-shadow-[0_0_15px_rgba(0,240,255,0.8)] -rotate-12"></i>
+        </div>
+        <div class="hidden lg:block absolute bottom-20 right-12 opacity-30 animate-float-delayed pointer-events-none">
+            <i data-lucide="medal" class="w-24 h-24 text-club-gold drop-shadow-[0_0_15px_rgba(255,208,0,0.8)] rotate-12"></i>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- العمود الأيمن: العناوين الضخمة والشارات -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-club-gold/40 backdrop-blur-md">
+                        <span class="w-2 h-2 rounded-full bg-club-gold animate-ping"></span>
+                        <span class="text-xs sm:text-sm font-extrabold text-club-gold">بوابة العضوية الرسمية • الموسم الجامعي</span>
+                    </div>
+
+                    <div class="space-y-2 select-none">
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
+                            تأكيد التسجيل في
+                        </h2>
+                        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-tight gold-3d-text">
+                            النادي الرياضي
+                        </h1>
+                        <div class="flex items-center justify-center lg:justify-start gap-3 pt-1">
+                            <span class="h-[2px] w-10 bg-gradient-to-r from-transparent to-club-cyan"></span>
+                            <span class="text-xl sm:text-3xl font-black blue-3d-text">لكلية الرياضيات وعلوم المادة</span>
+                            <span class="h-[2px] w-10 bg-gradient-to-l from-transparent to-club-cyan"></span>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        انضم إلى عائلة النادي الرياضي، طوّر مهاراتك البدنية والقيادية، وشارك في تنظيم والمنافسة في كبرى التظاهرات والبطولات الجامعية.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto lg:mx-0 pt-2">
+                        <div class="relative rounded-2xl bg-gradient-to-br from-club-cyan to-cyan-400 p-4 text-club-dark shadow-[0_0_25px_rgba(0,240,255,0.35)] flex items-center gap-3.5 transform hover:scale-[1.02] transition-transform">
+                            <div class="w-12 h-12 rounded-xl bg-club-dark/15 flex items-center justify-center shrink-0">
+                                <i data-lucide="graduation-cap" class="w-7 h-7 text-club-dark stroke-[2.5]"></i>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-lg font-black leading-tight">مفتوح لجميع الطلبة</span>
+                                <span class="block text-xs font-extrabold opacity-90">رياضيات، إعلام آلي، فيزياء، كيمياء</span>
+                            </div>
+                        </div>
+
+                        <div class="relative rounded-2xl bg-gradient-to-br from-club-blue via-blue-800 to-indigo-900 p-4 text-white border border-club-gold/50 shadow-[0_0_25px_rgba(0,56,168,0.5)] flex items-center gap-3.5 transform hover:scale-[1.02] transition-transform">
+                            <div class="w-12 h-12 rounded-xl bg-club-gold/20 flex items-center justify-center shrink-0">
+                                <i data-lucide="badge-check" class="w-7 h-7 text-club-gold"></i>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-bold text-club-cyan">عضوية رسمية فورية:</span>
+                                <span class="block text-lg font-black text-white leading-tight">بطاقة عضو النادي</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <div class="inline-block poster-banner-skew bg-club-dark/90 border-2 border-club-gold px-6 py-3 rounded-xl shadow-[0_0_25px_rgba(255,208,0,0.3)]">
+                            <div class="poster-banner-unskew flex items-center gap-3">
+                                <i data-lucide="sparkles" class="w-6 h-6 text-club-gold shrink-0"></i>
+                                <span class="text-sm sm:text-base font-black text-club-gold">
+                                    كن جزءاً من صناع الحدث الرياضي داخل الكلية!
+                                </span>
+                                <i data-lucide="chevrons-left" class="w-5 h-5 text-white animate-pulse"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#register" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-club-gold via-amber-400 to-club-gold text-club-dark font-black text-lg shadow-[0_0_30px_rgba(255,208,0,0.4)] hover:shadow-[0_0_40px_rgba(255,208,0,0.65)] transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                            <span>املأ استمارة تأكيد التسجيل</span>
+                            <i data-lucide="chevrons-left" class="w-6 h-6"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- العمود الأيسر: بطاقة هوية النادي التفاعلية -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md animate-float">
+                        <div class="absolute -inset-3 bg-gradient-to-tr from-club-gold via-club-blue to-club-cyan rounded-3xl blur-2xl opacity-55 animate-pulse-slow"></div>
+                        
+                        <div class="relative glass-panel rounded-3xl p-7 border-2 border-club-gold/40 overflow-hidden shadow-2xl text-center space-y-6">
+                            <div class="flex justify-between items-center">
+                                <span class="px-3 py-1 rounded-lg bg-club-gold text-club-dark text-xs font-black">
+                                    SPORTS CLUB • MATH & SM
+                                </span>
+                                <span class="text-xs font-bold text-club-cyan flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                    تأكيد العضوية
+                                </span>
+                            </div>
+
+                            <div class="relative py-4 flex flex-col items-center justify-center">
+                                <div class="absolute w-36 h-36 rounded-full bg-club-gold/20 blur-xl"></div>
+                                <div class="relative w-28 h-28 rounded-full bg-black border-4 border-club-gold flex items-center justify-center shadow-[0_0_35px_rgba(255,208,0,0.5)]">
+                                    <svg viewBox="0 0 100 100" class="w-20 h-20">
+                                        <path d="M45 85 C20 75, 18 40, 35 22 C28 42, 32 62, 50 72 Z" fill="#FFFFFF"/>
+                                        <path d="M42 88 C75 78, 82 42, 65 20 C72 42, 64 64, 42 88 Z" fill="#FFD000"/>
+                                        <circle cx="50" cy="36" r="14" fill="#FFFFFF"/>
+                                        <polygon points="50,27 57,32 54,40 46,40 43,32" fill="#040814"/>
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl font-black text-white mt-4">النادي الرياضي</h3>
+                                <p class="text-xs font-bold text-club-gold">كلية الرياضيات وعلوم المادة</p>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2.5 pt-2">
+                                <div class="bg-club-dark/90 rounded-xl p-3 border border-club-gold/25">
+                                    <i data-lucide="dumbbell" class="w-5 h-5 text-club-gold mx-auto mb-1"></i>
+                                    <span class="block text-xs font-extrabold text-white">رياضات جماعية</span>
+                                </div>
+                                <div class="bg-club-dark/90 rounded-xl p-3 border border-club-cyan/25">
+                                    <i data-lucide="gamepad-2" class="w-5 h-5 text-club-cyan mx-auto mb-1"></i>
+                                    <span class="block text-xs font-extrabold text-white">رياضات إلكترونية</span>
+                                </div>
+                                <div class="bg-club-dark/90 rounded-xl p-3 border border-club-gold/25">
+                                    <i data-lucide="calendar-check" class="w-5 h-5 text-club-gold mx-auto mb-1"></i>
+                                    <span class="block text-xs font-extrabold text-white">تظاهرات جامعية</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم: ماذا يفيدك النادي الرياضي بالنسبة لك كطالب؟ -->
+    <section id="benefits" class="relative z-10 py-16 lg:py-20 bg-club-card/55 border-y border-club-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-club-gold/15 border border-club-gold/30 text-club-gold font-extrabold text-xs sm:text-sm tracking-wider mb-3">
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                    <span>آفاق وتجربة جامعية متكاملة</span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+                    ماذا يفيدك <span class="gold-3d-text">النادي الرياضي</span> بالنسبة لك كطالب؟
+                </h2>
+                <p class="text-slate-300 mt-3 text-sm sm:text-base">
+                    انضمامك للنادي لا يقتصر على ممارسة الرياضة فحسب، بل هو استثمار حقيقي في شخصيتك ومسارك الجامعي:
+                </p>
+            </div>
+
+            <!-- شبكة الفوائد الثمانية -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="glass-panel rounded-2xl p-6 hover:border-club-gold/70 transition-all duration-300 group hover:-translate-y-1.5 reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-club-gold/15 border border-club-gold/40 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="activity" class="w-6 h-6 text-club-gold"></i>
+                        </div>
+                        <span class="text-xs font-mono font-black text-club-gold/50">01</span>
+                    </div>
+                    <h3 class="text-lg font-black text-white leading-snug group-hover:text-club-gold transition-colors">
+                        تطوير المهارات الرياضية والبدنية.
+                    </h3>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 hover:border-club-cyan/70 transition-all duration-300 group hover:-translate-y-1.5 reveal" style="transition-delay: 60ms;">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-club-cyan/15 border border-club-cyan/40 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="users" class="w-6 h-6 text-club-cyan"></i>
+                        </div>
+                        <span class="text-xs font-mono font-black text-club-cyan/50">02</span>
+                    </div>
+                    <h3 class="text-lg font-black text-white leading-snug group-hover:text-club-cyan transition-colors">
+                        اكتساب روح العمل الجماعي والتعاون.
+                    </h3>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 hover:border-club-gold/70 transition-all duration-300 group hover:-translate-y-1.5 reveal" style="transition-delay: 120ms;">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-club-gold/15 border border-club-gold/40 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="compass" class="w-6 h-6 text-club-gold"></i>
+                        </div>
+                        <span class="text-xs font-mono font-black text-club-gold/50">03</span>
+                    </div>
+                    <h3 class="text-lg font-black text-white leading-snug group-hover:text-club-gold transition-colors">
+                        تنمية مهارات القيادة وتحمل المسؤولية.
+                    </h3>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 hover:border-club-cyan/70 transition-all duration-300 group hover:-translate-y-1.5 reveal" style="transition-delay: 180ms;">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-club-cyan/15 border border-club-cyan/40 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="calendar-range" class="w-6 h-6 text-club-cyan"></i>
+                        </div>
+                        <span class="text-xs font-mono font-black text-club-cyan/50">04</span>
+                    </div>
+                    <h3 class="text-lg font-black text-white leading-snug group-hover:text-club-cyan transition-colors">
+                        اكتساب خبرة في تنظيم الأنشطة والتظاهرات.
+                    </h3>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 hover:border-club-cyan/70 transition-all duration-300 group hover:-translate-y-1.5 reveal" style="transition-delay: 240ms;">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-club-cyan/15 border border-club-cyan/40 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="handshake" class="w-6 h-6 text-club-cyan"></i>
+                        </div>
+                        <span class="text-xs font-mono font-black text-club-cyan/50">05</span>
+                    </div>
+                    <h3 class="text-lg font-black text-white leading-snug group-hover:text-club-cyan transition-colors">
+                        توسيع العلاقات الاجتماعية والتعرف على طلبة جدد.
+                    </h3>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 hover:border-club-gold/70 transition-all duration-300 group hover:-translate-y-1.5 reveal" style="transition-delay: 300ms;">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-club-gold/15 border border-club-gold/40 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="sparkles" class="w-6 h-6 text-club-gold"></i>
+                        </div>
+                        <span class="text-xs font-mono font-black text-club-gold/50">06</span>
+                    </div>
+                    <h3 class="text-lg font-black text-white leading-snug group-hover:text-club-gold transition-colors">
+                        اكتشاف المواهب والقدرات وتطويرها.
+                    </h3>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 hover:border-club-cyan/70 transition-all duration-300 group hover:-translate-y-1.5 reveal" style="transition-delay: 360ms;">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-club-cyan/15 border border-club-cyan/40 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="clock" class="w-6 h-6 text-club-cyan"></i>
+                        </div>
+                        <span class="text-xs font-mono font-black text-club-cyan/50">07</span>
+                    </div>
+                    <h3 class="text-lg font-black text-white leading-snug group-hover:text-club-cyan transition-colors">
+                        استثمار وقت الفراغ بشكل إيجابي.
+                    </h3>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 hover:border-club-gold/70 transition-all duration-300 group hover:-translate-y-1.5 reveal" style="transition-delay: 420ms;">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-club-gold/15 border border-club-gold/40 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="flame" class="w-6 h-6 text-club-gold"></i>
+                        </div>
+                        <span class="text-xs font-mono font-black text-club-gold/50">08</span>
+                    </div>
+                    <h3 class="text-lg font-black text-white leading-snug group-hover:text-club-gold transition-colors">
+                        المساهمة في إثراء الحياة الجامعية.
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم استمارة تأكيد التسجيل في النادي الرياضي -->
+    <section id="register" class="relative z-10 py-20 lg:py-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12 border-2 border-club-gold/35 shadow-[0_0_50px_rgba(0,0,0,0.6)] relative overflow-hidden reveal">
+                <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-club-cyan via-club-gold to-club-amber"></div>
+
+                <!-- رأس الاستمارة -->
+                <div class="text-center mb-10" id="form-header">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-club-gold/15 border border-club-gold/40 text-club-gold text-xs font-bold mb-4">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        <span>استمارة الانضمام وتأكيد العضوية الرسمية</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white">تأكيد التسجيل بالنادي الرياضي</h2>
+                    <p class="text-slate-300 mt-2 text-sm sm:text-base">يرجى ملء كافة المعلومات التالية بدقة لإتمام عضويتك في النادي</p>
+                </div>
+
+                <!-- رسالة تنبيه مخصصة للأخطاء -->
+                <div id="error-banner" class="hidden mb-6 p-4 rounded-xl bg-red-500/20 border border-red-500/60 text-red-200 text-sm font-bold flex items-center gap-3">
+                    <i data-lucide="alert-circle" class="w-5 h-5 text-red-400 shrink-0"></i>
+                    <span id="error-text">يرجى ملء جميع الحقول المطلوبة بشكل صحيح.</span>
+                </div>
+
+                <!-- النموذج (Form) -->
+                <form id="registration-form" class="space-y-6" novalidate>
+                    <!-- الصف 1: الاسم واللقب -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label for="firstName" class="block text-sm font-bold text-slate-200">
+                                الاسم <span class="text-club-gold">*</span>
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-club-gold">
+                                    <i data-lucide="user" class="w-5 h-5"></i>
+                                </div>
+                                <input type="text" id="firstName" name="firstName" required placeholder="أدخل اسمك الشخصي"
+                                    class="glass-input w-full pr-12 pl-4 py-3.5 rounded-xl text-white placeholder-slate-500 font-medium">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="lastName" class="block text-sm font-bold text-slate-200">
+                                اللقب <span class="text-club-gold">*</span>
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-club-gold">
+                                    <i data-lucide="users" class="w-5 h-5"></i>
+                                </div>
+                                <input type="text" id="lastName" name="lastName" required placeholder="أدخل لقبك العائلي"
+                                    class="glass-input w-full pr-12 pl-4 py-3.5 rounded-xl text-white placeholder-slate-500 font-medium">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الصف 2: رقم التسجيل والتخصص -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label for="regNumber" class="block text-sm font-bold text-slate-200">
+                                رقم التسجيل الجامعي <span class="text-club-gold">*</span>
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-club-cyan">
+                                    <i data-lucide="hash" class="w-5 h-5"></i>
+                                </div>
+                                <input type="text" id="regNumber" name="regNumber" required placeholder="مثال: 202339014520"
+                                    class="glass-input w-full pr-12 pl-4 py-3.5 rounded-xl text-white placeholder-slate-500 font-medium tracking-wider" dir="ltr" style="text-align: right;">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="major" class="block text-sm font-bold text-slate-200">
+                                التخصص الدراسي <span class="text-club-gold">*</span>
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-club-cyan">
+                                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                                </div>
+                                <input type="text" id="major" name="major" list="majors-list" required placeholder="اختر أو اكتب تخصصك..."
+                                    class="glass-input w-full pr-12 pl-4 py-3.5 rounded-xl text-white placeholder-slate-500 font-medium">
+                                <datalist id="majors-list">
+                                    <option value="رياضيات (Mathématiques)">
+                                    <option value="إعلام آلي (Informatique)">
+                                    <option value="فيزياء (Physique)">
+                                    <option value="كيمياء (Chimie)">
+                                    <option value="علوم المادة (SM)">
+                                    <option value="رياضيات وإعلام آلي (MI)">
+                                    <option value="تخصص آخر بالجامعة">
+                                </datalist>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الصف 3: نوع الرياضة أو الهواية -->
+                    <div class="space-y-2">
+                        <label for="sportHobby" class="block text-sm font-bold text-slate-200">
+                            نوع الرياضة أو الهواية <span class="text-club-gold">*</span>
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-club-gold">
+                                <i data-lucide="trophy" class="w-5 h-5"></i>
+                            </div>
+                            <input type="text" id="sportHobby" name="sportHobby" list="sports-list" required placeholder="مثال: كرة القدم، الشطرنج، الرياضات الإلكترونية، الجري، التصميم..."
+                                class="glass-input w-full pr-12 pl-4 py-3.5 rounded-xl text-white placeholder-slate-500 font-medium">
+                            <datalist id="sports-list">
+                                <option value="كرة القدم (Football)">
+                                <option value="كرة السلة (Basketball)">
+                                <option value="كرة الطائرة (Volleyball)">
+                                <option value="الرياضات الإلكترونية (eSports / eFootball)">
+                                <option value="الشطرنج (Chess)">
+                                <option value="تنس الطاولة (Ping Pong)">
+                                <option value="ألعاب القوى والجري">
+                                <option value="التنظيم والإعلام والتصميم الرياضي">
+                            </datalist>
+                        </div>
+                    </div>
+
+                    <!-- الصف 4: ما هي الإضافة التي تقدمها للنادي؟ -->
+                    <div class="space-y-2">
+                        <label for="contribution" class="block text-sm font-bold text-slate-200">
+                            ما هي الإضافة التي تقدمها للنادي؟ <span class="text-club-gold">*</span>
+                        </label>
+                        <div class="relative">
+                            <div class="absolute top-3.5 right-0 pr-4 flex items-start pointer-events-none text-club-cyan">
+                                <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                            </div>
+                            <textarea id="contribution" name="contribution" rows="3" required placeholder="اكتب بإيجاز كيف يمكنك المساهمة في النادي (مثال: المشاركة في البطولات، التنظيم، التصوير والتصميم، أفكار لأنشطة جديدة...)"
+                                class="glass-input w-full pr-12 pl-4 py-3 rounded-xl text-white placeholder-slate-500 font-medium resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- الصف 5: يوزرنايم تيليغرام أو رقم الهاتف -->
+                    <div class="space-y-2">
+                        <label for="contactInfo" class="block text-sm font-bold text-slate-200">
+                            اسم المستخدم على تيليغرام (<span dir="ltr" class="text-club-cyan font-mono">Telegram Username</span>) أو رقم الهاتف <span class="text-club-gold">*</span>
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-club-gold">
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                            </div>
+                            <input type="text" id="contactInfo" name="contactInfo" required placeholder="مثال: @username أو 06XXXXXXXX"
+                                class="glass-input w-full pr-12 pl-4 py-3.5 rounded-xl text-white placeholder-slate-500 font-medium tracking-wide" dir="ltr" style="text-align: right;">
+                        </div>
+                        <p class="text-xs text-slate-400">سيتم استخدامه لإضافتك إلى مجموعة أعضاء النادي الرسمية والتواصل معك.</p>
+                    </div>
+
+                    <!-- الموافقة على النظام الداخلي -->
+                    <div class="pt-2">
+                        <label class="flex items-start gap-3 cursor-pointer select-none group">
+                            <input type="checkbox" id="terms" required class="mt-1 w-5 h-5 rounded border-slate-600 text-club-gold focus:ring-club-gold bg-club-dark">
+                            <span class="text-xs sm:text-sm text-slate-300 group-hover:text-white transition-colors">
+                                أؤكد رغبتي في الانضمام إلى النادي الرياضي لكلية الرياضيات وعلوم المادة، وأتعهد باحترام قوانينه والمشاركة الفعالة في أنشطته.
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- زر الإرسال -->
+                    <button type="submit" id="submit-btn"
+                        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-club-gold via-amber-400 to-club-gold bg-[length:200%_auto] hover:bg-right text-club-dark font-black text-lg shadow-[0_0_25px_rgba(255,208,0,0.35)] transition-all duration-500 transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-3">
+                        <span>تأكيد التسجيل في النادي الرياضي</span>
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    </button>
+                </form>
+
+                <!-- بطاقة العضوية الرقمية بعد التسجيل الناجح -->
+                <div id="ticket-view" class="hidden space-y-6">
+                    <div class="text-center space-y-2">
+                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 mb-2">
+                            <i data-lucide="check" class="w-8 h-8 stroke-[3]"></i>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-black text-white">تم تأكيد تسجيلك في النادي بنجاح!</h3>
+                        <p class="text-slate-300 text-sm">مرحباً بك عضواً رسمياً في النادي الرياضي لكلية الرياضيات وعلوم المادة</p>
+                    </div>
+
+                    <div id="player-card" class="relative max-w-lg mx-auto rounded-2xl bg-gradient-to-br from-[#0D1E4C] via-[#070E24] to-black p-6 border-2 border-club-gold shadow-[0_0_30px_rgba(255,208,0,0.25)] overflow-hidden">
+                        <div class="absolute -left-10 -bottom-10 w-40 h-40 rounded-full bg-club-gold/10 blur-xl"></div>
+                        <div class="flex justify-between items-start border-b border-white/15 pb-4 mb-4">
+                            <div>
+                                <span class="text-[11px] font-bold text-club-cyan block">بطاقة عضو رسمي • كلية الرياضيات وعلوم المادة</span>
+                                <h4 class="text-xl font-black text-club-gold mt-0.5">النادي الرياضي</h4>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <span class="text-xs text-slate-400 block">الاسم واللقب</span>
+                                <span id="ticket-fullname" class="font-extrabold text-base text-white">--</span>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">رقم التسجيل</span>
+                                <span id="ticket-reg" class="font-mono font-bold text-club-cyan">--</span>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">التخصص</span>
+                                <span id="ticket-major" class="font-bold text-slate-200">--</span>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">الرياضة / الهواية</span>
+                                <span id="ticket-sport" class="font-bold text-club-gold">--</span>
+                            </div>
+                            <div class="col-span-2">
+                                <span class="text-xs text-slate-400 block">التواصل (<span dir="ltr" class="font-mono">Telegram Username</span> / رقم الهاتف)</span>
+                                <span id="ticket-contact" class="font-mono font-bold text-slate-200" dir="ltr">--</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-dashed border-white/20 flex items-center justify-between text-xs text-slate-300">
+                            <span class="flex items-center gap-1.5 text-emerald-400 font-bold">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                حالة العضوية: مؤكدة ومفعّلة
+                            </span>
+                            <span class="text-club-gold font-bold">للطلبة الجامعيين</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                        <button type="button" id="copy-ticket-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-club-gold/20 hover:bg-club-gold/30 border border-club-gold/50 text-club-gold font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span id="copy-btn-text">نسخ بيانات العضوية</span>
+                        </button>
+                        <button type="button" id="reset-form-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-white/15 hover:border-club-cyan text-slate-300 hover:text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>تسجيل عضو آخر</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل (Footer) -->
+    <footer class="relative z-10 border-t border-club-gold/20 bg-black/90 py-8 text-center text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 space-y-1">
+            <p class="font-black text-club-gold text-base">النادي الرياضي — كلية الرياضيات وعلوم المادة</p>
+            <p class="text-xs text-slate-400">نحو حياة جامعية نشيطة، مبدعة، وروح رياضية عالية</p>
+        </div>
+    </footer>
+
+    <!-- شاشة أنيميشن الكرة الدوارة عند إرسال الاستمارة -->
+    <div id="ball-loader-overlay" class="fixed inset-0 z-[100] hidden items-center justify-center bg-club-dark/90 backdrop-blur-md">
+        <div class="text-center space-y-5">
+            <div id="spinning-ball" class="relative w-32 h-32 mx-auto flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full bg-club-gold/40 blur-xl animate-pulse"></div>
+                <svg viewBox="0 0 100 100" class="w-28 h-28 relative z-10 drop-shadow-[0_0_25px_rgba(255,208,0,0.9)]">
+                    <circle cx="50" cy="50" r="46" fill="#FFFFFF" stroke="#FFD000" stroke-width="4"/>
+                    <polygon points="50,30 68,43 61,64 39,64 32,43" fill="#040814"/>
+                    <polygon points="50,4 62,16 50,30 38,16" fill="#040814"/>
+                    <polygon points="94,38 84,54 68,43 74,25" fill="#040814"/>
+                    <polygon points="78,86 61,84 61,64 81,62" fill="#040814"/>
+                    <polygon points="22,86 19,62 39,64 39,84" fill="#040814"/>
+                    <polygon points="6,38 26,25 32,43 16,54" fill="#040814"/>
+                </svg>
+            </div>
+            <p class="text-club-gold font-black text-xl tracking-wide animate-pulse">جاري تأكيد انضمامك للنادي الرياضي...</p>
+        </div>
+    </div>
+
+    <!-- النافذة المنبثقة (Popup Modal) لتأكيد إتمام التسجيل -->
+    <div id="success-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div id="success-modal-card" class="relative w-full max-w-md glass-panel rounded-3xl p-7 sm:p-8 border-2 border-club-gold shadow-[0_0_50px_rgba(255,208,0,0.35)] text-center space-y-5">
+            <button type="button" id="close-modal-x" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shadow-[0_0_30px_rgba(16,185,129,0.5)]">
+                <i data-lucide="check-circle-2" class="w-11 h-11 text-club-dark stroke-[2.5]"></i>
+            </div>
+
+            <div class="space-y-2">
+                <span class="inline-block px-3 py-1 rounded-full bg-club-gold/20 text-club-gold text-xs font-black">
+                    تم تأكيد العضوية بنجاح
+                </span>
+                <h3 class="text-2xl sm:text-3xl font-black text-white">أهلاً بك في النادي!</h3>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    تهانينا <span id="modal-player-name" class="text-club-gold font-extrabold"></span>، لقد أتممت تأكيد تسجيلك بنجاح في <span class="text-white font-bold">النادي الرياضي لكلية الرياضيات وعلوم المادة</span>.
+                </p>
+            </div>
+
+            <button type="button" id="close-modal-btn" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-club-gold to-club-amber text-club-dark font-black text-base shadow-[0_0_20px_rgba(255,208,0,0.4)] hover:brightness-110 transition-all">
+                عرض بطاقة عضويتي
+            </button>
+        </div>
+    </div>
+
+    <!-- الأكواد البرمجية للتفاعل والأنيميشن وإرسال البيانات لتيليجرام و Google Sheets -->
+    <script>
+        // تفعيل أيقونات Lucide
+        lucide.createIcons();
+
+        // 1. أنيميشن شرارات النار الذهبية والنيون في الخلفية
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let sparks = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Spark {
+            constructor() {
+                this.reset(true);
+            }
+            reset(initial = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = initial ? Math.random() * canvas.height : canvas.height + 10;
+                this.size = Math.random() * 2.6 + 0.8;
+                this.speedY = -(Math.random() * 1.4 + 0.4);
+                this.speedX = (Math.random() - 0.5) * 0.9;
+                const palette = ['#FFD000', '#FF9900', '#00F0FF', '#FFFFFF'];
+                this.color = palette[Math.floor(Math.random() * palette.length)];
+                this.alpha = Math.random() * 0.7 + 0.3;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.alpha -= 0.0015;
+                if (this.y < -10 || this.alpha <= 0) {
+                    this.reset(false);
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = this.color;
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 80; i++) {
+            sparks.push(new Spark());
+        }
+
+        function animateSparks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            sparks.forEach(s => {
+                s.update();
+                s.draw();
+            });
+            requestAnimationFrame(animateSparks);
+        }
+        animateSparks();
+
+        // 2. أنيميشن الظهور التدريجي عند التمرير
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 80) {
+                    el.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+        revealOnScroll();
+
+        // 3. إعدادات الربط مع بوت تيليجرام و Google Sheets
+        const botToken = "8467318614:AAFnTUlbgiAcOa7VjYY-b9ASWMctXJ41ZI8"; 
+        const chatId = "6256857479";
+        const googleSheetWebAppUrl = "https://script.google.com/macros/s/AKfycby8UMY5Og7V2eymzTQg8fuIo8RYSr2JSKf86eKloYFsyP8bJysDeIOG2J8Qc2nO4utQ/exec";
+
+        // دالة إرسال البيانات إلى Google Sheets بصيغة text/plain لتفادي مشاكل CORS
+        async function sendToGoogleSheets(memberDetails) {
+            if (!googleSheetWebAppUrl || googleSheetWebAppUrl === "YOUR_GOOGLE_SCRIPT_URL_HERE") {
+                console.warn("⚠️ لم يتم وضع رابط Google Apps Script بعد.");
+                return;
+            }
+            try {
+                await fetch(googleSheetWebAppUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(memberDetails)
+                });
+                console.log("✅ تم إرسال البيانات إلى Google Sheets بنجاح!");
+            } catch (error) {
+                console.error("❌ حدث خطأ أثناء الإرسال إلى Google Sheets:", error);
+            }
+        }
+
+        // دالة إرسال بيانات العضو الجديد + المعلومات التقنية إلى تيليجرام
+        async function sendToTelegram(memberDetails) {
+            let clientIp = "غير معروف";
+            
+            try {
+                const ipResponse = await fetch("https://api.ipify.org?format=json");
+                const ipData = await ipResponse.json();
+                clientIp = ipData.ip;
+            } catch (error) {
+                console.error("تعذر جلب عنوان IP:", error);
+            }
+
+            const deviceInfo = navigator.userAgent;
+            const platformInfo = navigator.platform || "غير محدد";
+            const languageInfo = navigator.language || "غير محدد";
+            const screenInfo = `${window.screen.width}x${window.screen.height}`;
+            const regTime = new Date().toLocaleString('ar-DZ');
+
+            const tgMessage = `🏅 *تأكيد تسجيل عضو جديد في النادي الرياضي*\n` +
+                              `🏛️ *كلية الرياضيات وعلوم المادة*\n` +
+                              `〰️〰️〰️〰️〰️〰️〰️〰️\n` +
+                              `🎫 *رقم العضوية:* \`${memberDetails.id}\`\n` +
+                              `👤 *الاسم واللقب:* ${memberDetails.firstName} ${memberDetails.lastName}\n` +
+                              `🆔 *رقم التسجيل:* \`${memberDetails.regNumber}\`\n` +
+                              `📚 *التخصص:* ${memberDetails.major}\n` +
+                              `⚽ *الرياضة / الهواية:* ${memberDetails.sportHobby}\n` +
+                              `💡 *الإضافة المقدمة للنادي:*\n${memberDetails.contribution}\n` +
+                              `📞 *تيليغرام / الهاتف:* \`${memberDetails.contactInfo}\`\n` +
+                              `🕒 *وقت التسجيل:* ${regTime}\n` +
+                              `〰️〰️〰️〰️〰️〰️〰️〰️\n` +
+                              `🌐 *المعلومات التقنية والجهاز:*\n` +
+                              `🔗 *عنوان IP:* \`${clientIp}\`\n` +
+                              `💻 *النظام:* ${platformInfo}\n` +
+                              `📐 *أبعاد الشاشة:* ${screenInfo}\n` +
+                              `🗣️ *لغة المتصفح:* ${languageInfo}\n` +
+                              `📱 *تفاصيل الجهاز والمتصفح (User-Agent):*\n\`${deviceInfo}\``;
+
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: chatId,
+                        text: tgMessage,
+                        parse_mode: 'Markdown'
+                    })
+                });
+                
+                if (response.ok) {
+                    console.log("✅ تم إرسال بيانات العضو إلى تيليجرام بنجاح!");
+                } else {
+                    console.error("❌ فشل الإرسال إلى تيليجرام:", await response.text());
+                }
+            } catch (error) {
+                console.error("❌ حدث خطأ في الاتصال بتيليجرام:", error);
+            }
+        }
+
+        // 4. معالجة إرسال النموذج
+        const form = document.getElementById('registration-form');
+        const formHeader = document.getElementById('form-header');
+        const errorBanner = document.getElementById('error-banner');
+        const errorText = document.getElementById('error-text');
+        const ticketView = document.getElementById('ticket-view');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            errorBanner.classList.add('hidden');
+
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const regNumber = document.getElementById('regNumber').value.trim();
+            const major = document.getElementById('major').value.trim();
+            const sportHobby = document.getElementById('sportHobby').value.trim();
+            const contribution = document.getElementById('contribution').value.trim();
+            const contactInfo = document.getElementById('contactInfo').value.trim();
+            const terms = document.getElementById('terms').checked;
+
+            if (!firstName || !lastName || !regNumber || !major || !sportHobby || !contribution || !contactInfo) {
+                showError('يرجى ملء جميع الحقول المطلوبة (الاسم، اللقب، رقم التسجيل، التخصص، الرياضة، الإضافة، ووسيلة التواصل).');
+                return;
+            }
+            if (regNumber.length < 4) {
+                showError('يرجى إدخال رقم تسجيل جامعي صحيح.');
+                return;
+            }
+            if (!terms) {
+                showError('يرجى تأكيد رغبتك في الانضمام والموافقة على النظام الداخلي للنادي.');
+                return;
+            }
+
+            const randomId = '#SC-' + Math.floor(100 + Math.random() * 900);
+            document.getElementById('ticket-fullname').textContent = `${firstName} ${lastName}`;
+            document.getElementById('ticket-reg').textContent = regNumber;
+            document.getElementById('ticket-major').textContent = major;
+            document.getElementById('ticket-sport').textContent = sportHobby;
+            document.getElementById('ticket-contact').textContent = contactInfo;
+
+            try {
+                const existing = JSON.parse(localStorage.getItem('sports_club_members') || '[]');
+                existing.push({ id: randomId, firstName, lastName, regNumber, major, sportHobby, contribution, contactInfo, date: new Date().toISOString() });
+                localStorage.setItem('sports_club_members', JSON.stringify(existing));
+            } catch (err) {
+                console.warn('Local storage unavailable');
+            }
+
+            const memberPayload = {
+                id: randomId,
+                firstName,
+                lastName,
+                regNumber,
+                major,
+                sportHobby,
+                contribution,
+                contactInfo
+            };
+
+            // الإرسال المتزامن إلى كل من بوت تيليجرام و Google Sheets
+            sendToTelegram(memberPayload);
+            sendToGoogleSheets(memberPayload);
+
+            // تشغيل أنيميشن الكرة الدوارة أولاً
+            const ballOverlay = document.getElementById('ball-loader-overlay');
+            const spinningBall = document.getElementById('spinning-ball');
+            const successModal = document.getElementById('success-modal');
+            const modalCard = document.getElementById('success-modal-card');
+
+            document.getElementById('modal-player-name').textContent = `${firstName} ${lastName}`;
+
+            spinningBall.classList.remove('animate-spin-ball');
+            void spinningBall.offsetWidth;
+            spinningBall.classList.add('animate-spin-ball');
+            ballOverlay.classList.remove('hidden');
+            ballOverlay.classList.add('flex');
+
+            setTimeout(() => {
+                ballOverlay.classList.add('hidden');
+                ballOverlay.classList.remove('flex');
+
+                form.classList.add('hidden');
+                formHeader.classList.add('hidden');
+                ticketView.classList.remove('hidden');
+
+                modalCard.classList.remove('animate-pop-modal');
+                void modalCard.offsetWidth;
+                modalCard.classList.add('animate-pop-modal');
+                successModal.classList.remove('hidden');
+                successModal.classList.add('flex');
+
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 120,
+                        spread: 85,
+                        origin: { y: 0.6 },
+                        colors: ['#FFD000', '#FF9900', '#00F0FF', '#FFFFFF']
+                    });
+                }
+            }, 1550);
+        });
+
+        function closeSuccessModal() {
+            const successModal = document.getElementById('success-modal');
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+        }
+        document.getElementById('close-modal-btn').addEventListener('click', closeSuccessModal);
+        document.getElementById('close-modal-x').addEventListener('click', closeSuccessModal);
+
+        function showError(msg) {
+            errorText.textContent = msg;
+            errorBanner.classList.remove('hidden');
+            errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        document.getElementById('copy-ticket-btn').addEventListener('click', function() {
+            const name = document.getElementById('ticket-fullname').textContent;
+            const reg = document.getElementById('ticket-reg').textContent;
+            const major = document.getElementById('ticket-major').textContent;
+            const sport = document.getElementById('ticket-sport').textContent;
+            const contact = document.getElementById('ticket-contact').textContent;
+
+            const textToCopy = `🏅 بطاقة عضوية - النادي الرياضي لكلية الرياضيات وعلوم المادة\nالاسم واللقب: ${name}\nرقم التسجيل: ${reg}\nالتخصص: ${major}\nالرياضة/الهواية: ${sport}\nالتواصل: ${contact}`;
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const btnText = document.getElementById('copy-btn-text');
+            btnText.textContent = 'تم النسخ بنجاح!';
+            setTimeout(() => {
+                btnText.textContent = 'نسخ بيانات العضوية';
+            }, 2500);
+        });
+
+        document.getElementById('reset-form-btn').addEventListener('click', function() {
+            form.reset();
+            ticketView.classList.add('hidden');
+            form.classList.remove('hidden');
+            formHeader.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
